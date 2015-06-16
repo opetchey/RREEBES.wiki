@@ -5,9 +5,10 @@ It may be useful to read data or code directly from a repository on the github w
 On the getup website, navigate to the text file. E.g., [here](https://github.com/opetchey/RREEBES/blob/master/Beninca_etal_2008_Nature/data/nutrients_original.csv) is the web page for the nutrients data set of the Beninca et al (2008) reproduction. Find the button that says "Raw" and click on it. [Here](https://raw.githubusercontent.com/opetchey/RREEBES/master/Beninca_etal_2008_Nature/data/nutrients_original.csv) is what you see for the nutrients data. Its a raw text file. It is the URL of this web page that we give to R as the location of the data. So copy this URL. Then we insert the URL into the following R code:
 
 `
+
 require(RCurl)
 
-nuts <- read.csv(text=getURL("https://raw.githubusercontent.com/opetchey/RREEBES/master/Beninca_etal_2008_Nature/data/nutrients_original.csv"),
+nuts <-read.csv(text=getURL("https://raw.githubusercontent.com/opetchey/RREEBES/master/Beninca_etal_2008_Nature/data/nutrients_original.csv"),
 skip=7, header=T)
 `
 
