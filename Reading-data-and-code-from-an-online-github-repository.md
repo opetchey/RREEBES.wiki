@@ -1,6 +1,10 @@
-It may be useful to read data or code directly from a repository on the github website. For example, one does not then need to change working directories / paths in the R code. Reading (sourcing) R code direct from github may be convenient, but during development may not be so sensible, as any changes to this sourced code will need to be synced to the github website, before they are sourced. (Note that a better final solution may be to make an R package, but this has additional overheads.)
+It may be useful to read data or code directly from a repository on the github website. For example, one does not then need to change working directories / paths in the R code. Reading (sourcing) R code direct from github may be convenient, but during development may not be so sensible, as any changes to this sourced code will need to be synced to the github website, before they are sourced. (A better final solution may be to make an R package, but this has additional overheads.)
 
-(Note that the descriptions below assume you read them in sequence. I.e., the last description will not make so much sense if you haven't read the previous two, etc.)
+The descriptions below assume you read them in sequence. I.e., the last description will not make so much sense if you haven't read the previous two, etc.
+
+Some if not all of this works for getting data from URLs other than on github.
+
+To come: Making sure this works on Windows; at moment checked on OS X. How to deal with a private repository.
 
 ### Reading a text (e.g., csv) file from github
 
