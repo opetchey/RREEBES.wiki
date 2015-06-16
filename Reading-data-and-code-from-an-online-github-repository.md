@@ -7,8 +7,8 @@ It may be useful to read data or code directly from a repository on the github w
 On the getup website, navigate to the text file. E.g., [here](https://github.com/opetchey/RREEBES/blob/master/Beninca_etal_2008_Nature/data/nutrients_original.csv) is the web page for the nutrients data set of the Beninca et al (2008) reproduction. Find the button that says "Raw" and click on it. [Here](https://raw.githubusercontent.com/opetchey/RREEBES/master/Beninca_etal_2008_Nature/data/nutrients_original.csv) is what you see for the nutrients data. Its a raw text file. It is the URL of this web page that we give to R as the location of the data. So copy this URL. Then we insert the URL into the following R code:
 
 `require(RCurl)`
-`nuts <-read.csv(text=getURL("https://raw.githubusercontent.com/opetchey/RREEBES/master/Beninca_etal_2008_Nature/data/nutrients_original.csv"),`
-`skip=7, header=T)`
+
+`nuts <-read.csv(text=getURL("https://raw.githubusercontent.com/opetchey/RREEBES/master/Beninca_etal_2008_Nature/data/nutrients_original.csv"), skip=7, header=T)`
 
 The first line loads the RCurl library (which you will need to have installed) so we can use the `getURL()` function. The next line uses the `read.csv()` function to read the data from the URL, with the URL dealt with by the `getURL()` function. Note that the `skip` and `header` function are specific to the nutrients dataset, and are not a part of reading the data from the online repository.
 
@@ -18,6 +18,7 @@ Again, navigate to the Rdata file on the github website repository, again locate
 
 
 `library(repmis)`
+
 `source_data("https://github.com/opetchey/RREEBES/raw/Beninca_development/Beninca_etal_2008_Nature/data/GLE_estimate.Rdata?raw=True")`
 
 
@@ -28,7 +29,9 @@ Again, the first line loads a required library, that you must have installed. Th
 Once again, navigate to the file of code on the github website repository, click on raw, and copy the URL. Then use the following code:
 
 `library(RCurl)`
+
 `script <- getURL("https://raw.githubusercontent.com/opetchey/RREEBES/Beninca_development/Beninca_etal_2008_Nature/report/functions/indirect_method_functions.R", ssl.verifypeer = FALSE)`
+
 `eval(parse(text = script))`
 
 The first two lines should be easy to interpret by now. The third is how to make R source some text it has in an object (here the object called `script`).
