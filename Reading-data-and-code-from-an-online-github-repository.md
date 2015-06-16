@@ -1,4 +1,6 @@
-It may be useful to read data or code directly from a repository on the github website. For example, one does not then need to change working directories / paths in the R code. Reading (sourcing) R code direct from github may be convenient, but during development may not be so sensible, as any changes to this sourced code will need to be synced to the github website, before they are sourced.
+It may be useful to read data or code directly from a repository on the github website. For example, one does not then need to change working directories / paths in the R code. Reading (sourcing) R code direct from github may be convenient, but during development may not be so sensible, as any changes to this sourced code will need to be synced to the github website, before they are sourced. (Note that a better final solution may be to make an R package, but this has additional overheads.)
+
+(Note that the descriptions below assume you read them in sequence. I.e., the last description will not make so much sense if you haven't read the previous two, etc.)
 
 ### Reading a text (e.g., csv) file from github
 
@@ -12,3 +14,31 @@ skip=7, header=T)
 `
 
 The first line loads the RCurl library (which you will need to have installed) so we can use the `getURL()` function. The next line uses the `read.csv()` function to read the data from the URL, with the URL dealt with by the `getURL()` function. Note that the `skip` and `header` function are specific to the nutrients dataset, and are not a part of reading the data from the online repository.
+
+### Reading a Rdata file from github
+
+Again, navigate to the Rdata file on the github website repository, again locate the "Raw" button, but don't click on it. If you do click on it, you will likely get a copy of the file downloaded. Instead, right click and select "copy link". Then paste the link in to the following R code:
+
+`
+library(repmis)
+
+source_data("https://github.com/opetchey/RREEBES/raw/Beninca_development/Beninca_etal_2008_Nature/data/GLE_estimate.Rdata?raw=True")
+`
+
+Again, the first line loads a required library, that you must have installed. The second downloads and brings into R the data.
+
+### Sourcing R code from github.
+
+Once again, navigate to the file of code on the github website repository, click on raw, and copy the URL. Then use the following code:
+
+`
+library(RCurl)
+
+# read script lines from website
+script <- getURL("https://raw.githubusercontent.com/opetchey/RREEBES/Beninca_development/Beninca_etal_2008_Nature/report/functions/indirect_method_functions.R", ssl.verifypeer = FALSE)
+
+# parse lines and evaluate in the global environement
+eval(parse(text = script))
+`
+
+This should be easy to interpret by now.
