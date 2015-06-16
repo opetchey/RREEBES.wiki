@@ -34,11 +34,10 @@ Once again, navigate to the file of code on the github website repository, click
 `
 library(RCurl)
 
-# read script lines from website
+read script lines from website
 script <- getURL("https://raw.githubusercontent.com/opetchey/RREEBES/Beninca_development/Beninca_etal_2008_Nature/report/functions/indirect_method_functions.R", ssl.verifypeer = FALSE)
 
-# parse lines and evaluate in the global environement
 eval(parse(text = script))
 `
 
-This should be easy to interpret by now.
+The first two lines should be easy to interpret by now. The third is how to make R source some text it has in an object (here the object called `script`).
