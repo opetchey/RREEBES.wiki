@@ -1,0 +1,1 @@
+Reproducibility in science is the ability to duplicate an entire experiment or study and to find a high degree of agreement in results. [Reproducibility entry on Wikipedia.](https://en.wikipedia.org/wiki/Reproducibility) 
